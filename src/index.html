@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>PDF Shrinker</title>
+<style>
+:root { --bg:#f4f6f8; --card:#fff; --text:#15202b; --dim:#5a6875; --line:#d6dde3; --accent:#0b6e8a; --on-accent:#fff; --good:#13713f; --warn:#8a5a00; --bad:#b3261e; --soft:#e4f1f5; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f1418; --card:#1a2127; --text:#e8edf1; --dim:#9fadb8; --line:#33404a; --accent:#5cc4e0; --on-accent:#06242d; --good:#6fd69b; --warn:#f0c060; --bad:#ff9a91; --soft:#1c323a; } }
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.45 system-ui, Roboto, sans-serif; }
+main { max-width:560px; margin:0 auto; padding:calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
+h1 { font-size:26px; line-height:1.2; margin:0 0 4px; }
+h2 { font-size:18px; margin:0 0 10px; }
+p { margin:0; text-wrap:pretty; }
+.dim { color:var(--dim); font-size:15px; }
+section { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:14px; }
+button { font:inherit; font-weight:600; min-height:52px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--text); padding:10px 16px; width:100%; cursor:pointer; }
+button.main { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+button:disabled { opacity:.45; }
+button:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.name { font-weight:600; overflow-wrap:anywhere; }
+.chips { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:10px; }
+.chips button { padding:6px 0; min-height:48px; }
+.chips button[aria-pressed=true] { background:var(--soft); border-color:var(--accent); color:var(--accent); }
+.size { display:flex; align-items:center; gap:10px; }
+input[type=text] { font:inherit; font-size:20px; min-height:52px; width:100%; min-width:0; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--text); padding:8px 14px; }
+.bar { height:10px; border-radius:5px; background:var(--line); overflow:hidden; margin:12px 0; }
+.bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+.big { font-size:24px; font-weight:700; line-height:1.25; margin:2px 0 6px; font-variant-numeric:tabular-nums; }
+.good { color:var(--good); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+.opt { text-align:left; font-weight:400; margin-top:10px; padding:14px; display:block; }
+.opt b { display:block; } .opt .files { display:block; font-weight:600; margin:2px 0; }
+.opt .dim { display:block; font-size:14px; }
+.file { border-top:1px solid var(--line); padding:12px 0; }
+.file:first-of-type { border-top:0; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+.stack > * + * { margin-top:10px; }
+.photos #orderBox { margin:14px -16px 0; border-width:1px 0; border-radius:0; padding:16px 0 0; } /* photos use the full width of the screen */
+#orderBox > h2, #orderBox > p { padding:0 16px; }
+.order { list-style:none; margin:12px 0 0; padding:0; }
+.order li { border-top:1px solid var(--line); background:var(--card); user-select:none; -webkit-user-select:none; }
+.order .tools { position:sticky; top:0; z-index:1; display:flex; align-items:center; gap:8px; padding:6px 16px; background:var(--card); } /* stays in reach on long pictures */
+.order .tools button { width:56px; min-height:48px; padding:0; flex:none; } .order .tools .x { width:48px; margin-left:8px; }
+.order .no { min-width:32px; text-align:center; font-weight:700; border-radius:16px; padding:3px 8px; background:var(--accent); color:var(--on-accent); }
+.order .of { flex:1; white-space:nowrap; }
+.order .pic { display:block; width:100%; aspect-ratio:3/4; object-fit:contain; background:var(--bg); -webkit-touch-callout:none; }
+.order.moving { padding-bottom:100vh; overflow-anchor:none; } /* while dragging: a short list, so a photo can go far */
+.moving li { display:flex; align-items:center; padding:6px 16px; } .moving .tools { position:static; padding:0; flex:1; } .moving .tools button { display:none; }
+.moving .pic { width:96px; height:88px; aspect-ratio:auto !important; border-radius:6px; }
+.moving .lift { outline:3px solid var(--accent); outline-offset:-3px; background:var(--soft); } .moving .lift .tools { background:none; }
+#goBox { margin-top:16px; }
+.photos #goBox { position:sticky; bottom:0; z-index:2; margin:0 -16px; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:var(--bg); }
+.photos.typing #goBox { position:static; } /* or it would cover the box while the keyboard is open */
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PDF Shrinker</h1>
+  <p class="dim">Works offline. Your files stay on this phone.</p>
+
+  <div id="setup">
+    <section>
+      <h2>1. Choose a file or photos</h2>
+      <div id="chosen" hidden style="margin-bottom:12px"><p class="name" id="fname"></p><p class="dim" id="fsize"></p></div>
+      <div class="stack"><button id="pick"></button><button id="pickPhotos"></button></div>
+      <input id="file" type="file" accept=".pdf,.docx,.docm,.dotx,.dotm,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      <input id="photos" type="file" accept="image/*" multiple hidden>
+    </section>
+    <section id="nameBox" hidden>
+      <h2><label for="pdfname">2. Name the PDF</label></h2>
+      <div class="size"><input id="pdfname" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120"><span>.pdf</span></div>
+    </section>
+    <section>
+      <h2><label for="mb"><span id="sizeNo">2</span>. Make it smaller than</label></h2>
+      <div class="chips" id="chips"></div>
+      <div class="size"><input id="mb" type="text" inputmode="decimal" autocomplete="off" value="1.99"><span>MB</span></div>
+      <p class="dim" id="mbnote" style="margin-top:8px">The default, 1.99, keeps it just under 2 MB.</p>
+    </section>
+    <section id="orderBox" hidden>
+      <h2>4. Check the order</h2>
+      <p class="dim">Each photo becomes one page. Move a photo with the arrows, or hold it and drag. Pinch to zoom in.</p>
+      <ol class="order" id="order"></ol>
+    </section>
+    <div id="goBox"><button class="main" id="go" disabled></button></div>
+  </div>
+
+  <section id="work" hidden>
+    <h2 id="wname" class="name"></h2>
+    <p id="wgoal" class="dim"></p>
+    <p id="wtext" role="status" aria-live="polite"></p>
+    <div class="bar"><i id="wbar"></i></div>
+    <p class="dim" style="margin-bottom:12px">Keep this screen open. Big scans can take a few minutes.</p>
+    <button id="cancel">Cancel</button>
+  </section>
+
+  <div id="result" hidden aria-live="polite"></div>
+</main>
+<script type="text/plain" id="wasm">/*WASM*/</script>
+<script type="text/plain" id="helper">/*HELPER*/</script>
+<script type="text/plain" id="worker">/*WORKER*/</script>
+<script>/*UI*/</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "pdf-shrinker",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Choose your own file size: an Android app that shrinks PDF and Word files to fit under it, and turns photos into a PDF. Works offline.",
+  "license": "AGPL-3.0-or-later",
+  "author": "Taha Khalid",
+  "type": "module",
+  "scripts": {
+    "page": "node scripts/build-page.mjs",
+    "tools": "node --env-file-if-exists=.env scripts/get-tools.mjs",
+    "apk": "npm run page && node --env-file-if-exists=.env scripts/build-apk.mjs"
+  },
+  "dependencies": {
+    "mupdf": "^1.28.6"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
+  }
+}

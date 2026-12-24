@@ -1,0 +1,26 @@
+# packages and build output
+node_modules/
+dist/
+android/build/
+
+# Google's build tools, fetched by scripts/get-tools.mjs
+android/tools/*/
+
+# signing key and local settings: never commit these
+android/signing/
+*.p12
+*.jks
+*.keystore
+local.properties
+.env
+
+# generated test files
+test/samples/
+test/out/
+__pycache__/
+
+# editors and system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
