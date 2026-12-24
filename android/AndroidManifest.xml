@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No INTERNET permission on purpose: Android itself then stops this app from sending anything anywhere. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.pdfshrinker" android:versionCode="7" android:versionName="1.5">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34" />
+  <application android:label="PDF Shrinker" android:icon="@mipmap/ic_launcher" android:theme="@style/App" android:allowBackup="false" android:largeHeap="true">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+      android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">
+      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" />
+        <data android:mimeType="application/pdf" />
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.template" />
+        <data android:mimeType="application/vnd.ms-word.document.macroEnabled.12" />
+        <data android:mimeType="application/vnd.ms-word.document.macroenabled.12" />
+        <data android:mimeType="application/vnd.ms-word.template.macroEnabled.12" />
+        <data android:mimeType="application/vnd.ms-word.template.macroenabled.12" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" />
+        <data android:scheme="content" android:mimeType="application/pdf" />
+        <data android:scheme="content" android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+        <data android:scheme="content" android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.template" />
+        <data android:scheme="content" android:mimeType="application/vnd.ms-word.document.macroEnabled.12" />
+        <data android:scheme="content" android:mimeType="application/vnd.ms-word.document.macroenabled.12" />
+        <data android:scheme="content" android:mimeType="application/vnd.ms-word.template.macroEnabled.12" />
+        <data android:scheme="content" android:mimeType="application/vnd.ms-word.template.macroenabled.12" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>
