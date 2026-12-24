@@ -2,9 +2,9 @@
 
 # PDF Shrinker
 
-**Choose your own file size, and this Android app shrinks your PDF or Word file to fit under it.** It also turns photos into a PDF at the size you choose, and it works offline.
+This Android app shrinks your PDF or Word file to the size you specify. It also turns photos into a PDF at the size you choose, and it works offline.
 
-**[Download the app](https://github.com/TahaKhalidID/pdf-shrinker/releases/latest)** (APK, 5 MB, Android 10 or newer)
+**[Download the app](https://github.com/TahaKhalidID/PDF-Shrinker/releases/latest)** (APK, 5 MB, Android 10 or newer)
 
 ![The same page before and after: the file went from 10.62 MB to 1.95 MB and the handwriting looks the same](docs/before-after.png)
 
@@ -50,7 +50,7 @@ Measured on a Samsung Galaxy A32 with generated test files and a target of 1.99 
 
 ## Install
 
-1. On your phone, open the [latest release](https://github.com/TahaKhalidID/pdf-shrinker/releases/latest) and download `PDF-Shrinker.apk`.
+1. On your phone, open the [latest release](https://github.com/TahaKhalidID/PDF-Shrinker/releases/latest) and download `PDF-Shrinker.apk`.
 2. Open the file. Android asks you to allow installs from your browser, because the app is not from the Play Store.
 3. Tap **Install**.
 
@@ -92,8 +92,8 @@ Photos and scans stay clear down to 150 DPI and JPEG quality 60, screenshots dow
 You need Windows, [Node.js](https://nodejs.org) 24, a JDK (version 21) and Android SDK Platform 35. Set `JAVA_HOME` and `ANDROID_HOME`, or write both in a file named `.env`.
 
 ```powershell
-git clone https://github.com/TahaKhalidID/pdf-shrinker.git
-cd pdf-shrinker
+git clone https://github.com/TahaKhalidID/PDF-Shrinker.git
+cd PDF-Shrinker
 npm install
 npm run tools
 npm run apk
